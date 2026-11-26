@@ -1,0 +1,14 @@
+# News posts (created by email pipe, not committed)
+news/posts/
+
+# Calendar cache (auto-generated)
+calendar_cache.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
