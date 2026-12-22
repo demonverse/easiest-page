@@ -2,16 +2,19 @@
 /**
  * Site Configuration
  * ------------------
- * One file per site. Change these values for each community group.
+ * One file per site. Copy this file, name the copy config.php, and change
+ * the values for your group.
+ *
+ * Never put config.php on GitHub: it holds the admin password.
  */
 
 return [
     // Organisation
-    'site_name'    => 'Hinckley Community Shed',
+    'site_name'    => 'Your Community Group',
     'site_tagline' => 'A place to make, mend and belong',
-    'site_url'     => 'https://www.hinckleyshed.org.uk',
-    'contact_email'=> 'info@hinckleyshed.org.uk',
-    'facebook_url' => 'https://www.facebook.com/groups/hinckleycommunityshed',
+    'site_url'     => 'https://www.example.org',
+    'contact_email'=> 'info@example.org',
+    'facebook_url' => 'https://www.facebook.com/groups/your-group',
 
     // Designer credit (bottom of every page)
     'designer_name'    => 'DB',
@@ -24,9 +27,13 @@ return [
 
     // Email-to-post: approved senders (lowercase)
     'approved_senders' => [
-        'paulwilkinson@hinckleyshed.org.uk',
+        'someone@example.org',
         // Add more as needed
     ],
+
+    // Password for the news admin page (news/admin.php).
+    // The admin page stays switched off until you change this.
+    'admin_password' => 'CHANGE-ME',
 
     // News settings
     'news_dir'       => __DIR__ . '/news/posts',

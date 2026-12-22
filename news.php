@@ -45,9 +45,14 @@ if (isset($_GET['post'])) {
 
   // Render body — stored as plain text, convert line breaks to paragraphs
   $body = $post['body'] ?? '';
+  // Fix older posts saved with line-wrapping instead of spaces
+  $body = preg_replace('/(?<!\n)\n(?!\n)/', ' ', $body);
+  $body = preg_replace('/  +/', ' ', $body);
   $paragraphs = preg_split('/\n{2,}/', trim($body));
   foreach ($paragraphs as $p):
     $p = nl2br(htmlspecialchars(trim($p)));
+    // Auto-link URLs
+    $p = preg_replace('/(https?:\/\/[^\s<]+)/', '<a href="$1" target="_blank" rel="noopener">$1</a>', $p);
     if ($p): ?>
       <p><?= $p ?></p>
   <?php endif;

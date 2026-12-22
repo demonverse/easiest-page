@@ -138,6 +138,10 @@ if (empty($text_body) && !empty($html_body)) {
 // Clean up the text
 $text_body = trim($text_body);
 
+// Join line-wrapped text: single newlines → spaces, preserve paragraph breaks (double newlines)
+$text_body = preg_replace('/(?<!\n)\n(?!\n)/', ' ', $text_body);
+$text_body = preg_replace('/  +/', ' ', $text_body);
+
 // Remove common email signatures (lines starting with --)
 $text_body = preg_replace('/^--\s*$.*/ms', '', $text_body);
 $text_body = trim($text_body);
@@ -212,10 +216,18 @@ $post = [
     'received'     => date('c'),
 ];
 
-file_put_contents(
-    $news_dir . '/' . $slug . '.json',
-    json_encode($post, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
-);
+// Ensure valid UTF-8 (emoji or bad encoding can break json_encode)
+$post['body'] = mb_convert_encoding($post['body'], 'UTF-8', 'UTF-8');
+$post['title'] = mb_convert_encoding($post['title'], 'UTF-8', 'UTF-8');
+
+$json = json_encode($post, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+if ($json === false) {
+    error_log('Shed pipe: json_encode failed: ' . json_last_error_msg());
+    // Fallback — strip non-UTF8 and retry
+    $post['body'] = preg_replace('/[^\x{0000}-\x{FFFF}]/u', '', $post['body']);
+    $json = json_encode($post, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+}
+file_put_contents($news_dir . '/' . $slug . '.json', $json);
 
 // Success — exit silently (no stdout!)
 exit(0);

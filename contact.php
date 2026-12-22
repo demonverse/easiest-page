@@ -17,8 +17,9 @@ require __DIR__ . '/includes/header.php';
   <h2>When and where</h2>
   <p><strong>Every Wednesday, 10:00 am</strong></p>
   <p>Green Towers<br>
-  Hinckley<br>
-  Leicestershire</p>
+  Richmond Road<br>
+  Hinckley, Leicestershire<br>
+  LE10 0DZ</p>
   <p>No booking needed. Just walk in. The kettle's on from 10.</p>
 
   <h2>Get in touch</h2>
