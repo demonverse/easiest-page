@@ -12,3 +12,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Real settings, including the admin password
+config.php
+
+# Each group's own logo and photos
+assets/images/

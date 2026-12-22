@@ -288,7 +288,12 @@ a:hover { color: var(--green-dark); }
 /* ---- AIMS GRID ---- */
 .aims-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+  .aims-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
   gap: 1rem;
   margin-top: 1.5rem;
 }
